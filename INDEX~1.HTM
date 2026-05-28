@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#9B7B3E">
+<title>Aliança Viva — Devocional de 21 dias para casais</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aliança Viva">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Um devocional de 21 dias para casais que decidem caminhar com Deus em unidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#1A1A1A; --soft:#4A4A4A; --mute:#7A7A7A;
+  --gold:#9B7B3E; --gold-soft:#C9B07A; --rule:#BFA873;
+  --bg:#FCFBF8; --card:#FFFFFF; --line:#EAE4D6;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Lato','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif); color:var(--text); background:var(--bg);
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+/* TOP BAR */
+header.top{
+  position:sticky;top:0;z-index:50;background:rgba(252,251,248,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.top-inner{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--sans);letter-spacing:.22em;font-size:12px;color:var(--mute);text-transform:uppercase;cursor:pointer}
+.progress-mini{font-family:var(--sans);font-size:12px;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
+.bar{height:3px;background:var(--line)}
+.bar > i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+
+/* PILLS */
+.nav-days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:22px 0 4px}
+.pill{
+  font-family:var(--sans);font-size:13px;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--soft);
+  position:relative;transition:all .18s ease;user-select:none;
+}
+.pill:hover{border-color:var(--gold-soft)}
+.pill.active{background:var(--gold);color:#fff;border-color:var(--gold)}
+.pill.done::after{
+  content:'✓';position:absolute;top:-4px;right:-4px;width:16px;height:16px;
+  background:var(--gold);color:#fff;border-radius:50%;font-size:10px;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);
+}
+.pill.active.done::after{background:#5e7d4f}
+
+.orn{text-align:center;color:var(--gold);font-size:18px;margin:26px 0}
+.rule{height:1px;background:var(--rule);opacity:.55;margin:18px auto;max-width:120px}
+
+section.view{display:none;padding:30px 0 90px;animation:fade .35s ease}
+section.view.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* HOME */
+.cover{text-align:center;padding:48px 0 10px}
+.eyebrow{font-family:var(--sans);letter-spacing:.28em;font-size:13px;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.cover h1{font-style:italic;font-weight:500;font-size:clamp(46px,11vw,86px);line-height:1.02;color:var(--text)}
+.cover .sub{font-style:italic;color:var(--soft);font-size:clamp(17px,4.4vw,22px);margin-top:18px;max-width:30ch;margin-left:auto;margin-right:auto}
+.cover .tag{font-family:var(--sans);letter-spacing:.22em;font-size:12px;color:var(--gold);text-transform:uppercase;margin-top:30px}
+.intro-block{margin-top:18px}
+.intro-block h2{text-align:center;font-style:italic;font-weight:500;font-size:34px;margin-bottom:8px}
+.intro-block p{font-size:18px;color:var(--text);margin:0 0 16px;text-align:justify}
+.cta{display:block;margin:34px auto 0;font-family:var(--sans);font-size:14px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--gold);color:#fff;border:none;padding:15px 30px;border-radius:2px;cursor:pointer;transition:background .2s}
+.cta:hover{background:#866823}
+.cta.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+.cta.ghost:hover{background:var(--gold);color:#fff}
+
+/* INSTALL HINT */
+.install{display:none;margin:24px auto 0;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;text-align:left}
+.install.show{display:block}
+.install h4{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.install p{font-size:15px;color:var(--soft);margin:0}
+.install .btn{margin-top:12px;font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#fff;border:none;padding:10px 18px;border-radius:2px;cursor:pointer}
+.install .ios-steps{margin-top:8px;font-size:14px;color:var(--soft)}
+.install .ios-steps b{color:var(--text)}
+
+/* DAY */
+.day-head{text-align:center;margin-bottom:8px}
+.day-kicker{font-family:var(--sans);letter-spacing:.24em;font-size:13px;color:var(--gold);text-transform:uppercase}
+.day-title{font-style:italic;font-weight:500;font-size:clamp(30px,7vw,46px);line-height:1.08;margin-top:14px}
+.verse{max-width:46ch;margin:6px auto 0;text-align:center}
+.verse .vlabel{font-family:var(--sans);letter-spacing:.22em;font-size:12px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.verse .vtext{font-style:italic;font-size:21px;line-height:1.6}
+.verse .vref{font-family:var(--sans);letter-spacing:.14em;font-size:13px;color:var(--mute);text-transform:uppercase;margin-top:14px}
+
+.sec-label{font-family:var(--sans);letter-spacing:.18em;font-size:14px;font-weight:700;color:var(--gold);text-transform:uppercase;
+  margin:38px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.sec-body p{font-size:18px;margin:0 0 16px;text-align:justify}
+.dropcap{position:relative}
+.dropcap .dc{float:left;font-style:italic;color:var(--gold);font-size:64px;line-height:.8;padding:6px 10px 0 0}
+
+ol.apply{list-style:none;counter-reset:ap;margin:6px 0 0}
+ol.apply li{position:relative;padding:8px 0 8px 44px;font-size:18px;counter-increment:ap}
+ol.apply li::before{
+  content:counter(ap,decimal-leading-zero);position:absolute;left:0;top:9px;
+  font-family:var(--sans);font-weight:700;font-size:15px;color:var(--gold)
+}
+.apply-intro,.apply-outro{font-style:italic;color:var(--soft);font-size:17px;margin:6px 0}
+.apply-outro{margin-top:14px}
+
+.prayer{border-left:3px solid var(--gold);padding:4px 0 4px 22px;margin-top:6px}
+.prayer p{font-style:italic;font-size:18px;margin:0 0 14px}
+
+/* TRACK */
+.track{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.track .chk{display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
+.track .box{width:26px;height:26px;border:2px solid var(--gold);border-radius:5px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;transition:all .18s}
+.track .box svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:all .18s}
+.track.done .box{background:var(--gold)}
+.track.done .box svg{opacity:1;transform:scale(1)}
+.track .chk span{font-family:var(--sans);font-size:15px;letter-spacing:.04em;color:var(--text)}
+.note-label{font-family:var(--sans);letter-spacing:.12em;font-size:12px;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+textarea.note{width:100%;min-height:96px;resize:vertical;font-family:var(--serif);font-size:16px;line-height:1.6;
+  color:var(--text);background:#FCFBF8;border:1px solid var(--line);border-radius:5px;padding:14px}
+textarea.note:focus{outline:none;border-color:var(--gold-soft)}
+.saved-hint{font-family:var(--sans);font-size:12px;color:#5e7d4f;margin-top:8px;height:14px;opacity:0;transition:opacity .3s}
+.saved-hint.show{opacity:1}
+
+.daynav{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:12px}
+.daynav button{font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:none;
+  border:1px solid var(--line);color:var(--soft);padding:12px 18px;border-radius:2px;cursor:pointer;transition:all .18s}
+.daynav button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.daynav button:disabled{opacity:.3;cursor:default}
+.home-link{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:none;border:none;cursor:pointer}
+.home-link:hover{color:var(--gold)}
+
+/* FINISH */
+.finish{text-align:center;padding:30px 0}
+.finish .ribbon{font-family:var(--sans);letter-spacing:.28em;font-size:13px;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+.finish h2{font-style:italic;font-weight:500;font-size:clamp(34px,8vw,58px);line-height:1.1}
+.finish .blessing{font-style:italic;color:var(--soft);font-size:20px;max-width:32ch;margin:24px auto 0}
+.finish .closing{margin:34px auto 0;max-width:46ch;text-align:left}
+.finish .closing p{font-size:18px;margin:0 0 16px;text-align:justify}
+.finish .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.finish .actions button{font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border-radius:2px;cursor:pointer;border:1px solid var(--gold)}
+.finish .actions .primary{background:var(--gold);color:#fff}
+.finish .actions .primary:hover{background:#866823}
+.finish .actions .secondary{background:none;color:var(--gold)}
+.finish .actions .secondary:hover{background:var(--gold);color:#fff}
+
+/* NOTES REVIEW */
+.notes-list{text-align:left;margin-top:30px}
+.notes-list .note-item{border-bottom:1px solid var(--line);padding:18px 0}
+.notes-list .note-item:last-child{border-bottom:none}
+.notes-list .nh{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.notes-list .nn{font-family:var(--sans);color:var(--gold);font-weight:700;font-size:14px}
+.notes-list .nt{font-style:italic;font-size:18px;color:var(--text)}
+.notes-list .nb{font-size:16px;color:var(--soft);white-space:pre-wrap;line-height:1.6}
+.notes-list .empty{font-style:italic;color:var(--mute);font-size:14px}
+
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--gold);color:#fff;
+  padding:14px 22px;border-radius:30px;font-family:var(--sans);font-size:14px;letter-spacing:.06em;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:all .35s ease;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+
+footer.foot{text-align:center;padding:30px 0 50px;color:var(--mute);font-family:var(--sans);font-size:12px;letter-spacing:.12em}
+
+@media (max-width:520px){
+  .wrap{padding:0 18px}
+  .top-inner{padding:12px 18px}
+  ol.apply li{padding-left:38px}
+}
+@media print{
+  header.top,.nav-days,.install,.daynav,.track,.cta,.toast{display:none !important}
+  body{background:#fff}
+  .view{display:block !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand" id="brandHome">Aliança Viva</div>
+    <div class="progress-mini" id="progressMini">0 de 21 dias</div>
+  </div>
+  <div class="bar"><i id="progressBar"></i></div>
+</header>
+
+<div class="wrap">
+  <nav class="nav-days" id="navDays"></nav>
+
+  <!-- HOME -->
+  <section class="view show" id="view-home">
+    <div class="cover">
+      <div class="eyebrow">Devocional · 21 dias</div>
+      <h1>Aliança Viva</h1>
+      <div class="sub">Um devocional de 21 dias para casais que decidem caminhar com Deus em unidade</div>
+      <div class="tag">Conexão · Cura · Propósito</div>
+    </div>
+
+    <div class="install" id="installCard">
+      <h4>Instalar como app</h4>
+      <p id="installText">Para usar como um aplicativo, instale na tela inicial.</p>
+      <button class="btn" id="installBtn" style="display:none">Instalar agora</button>
+      <div class="ios-steps" id="iosSteps" style="display:none">
+        Toque em <b>Compartilhar</b> ⎘ e depois em <b>Adicionar à Tela de Início</b>.
+      </div>
+    </div>
+
+    <div class="orn">— ❖ —</div>
+    <div class="intro-block">
+      <h2>Introdução</h2>
+      <div id="introText"></div>
+    </div>
+    <button class="cta" id="startBtn">Começar o Dia 1</button>
+    <button class="cta ghost" id="continueBtn" style="display:none">Continuar de onde parei</button>
+  </section>
+
+  <!-- DAY -->
+  <section class="view" id="view-day">
+    <div id="dayContent"></div>
+    <div class="track" id="trackCard">
+      <label class="chk" id="chkToggle">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Marcar este dia como concluído</span>
+      </label>
+      <div class="note-label">Nossa anotação · compromisso do dia</div>
+      <textarea class="note" id="noteBox" placeholder="Escrevam aqui o que conversaram, o compromisso que assumiram ou o que sentiram hoje…"></textarea>
+      <div class="saved-hint" id="savedHint">Salvo ✓</div>
+    </div>
+    <div class="daynav">
+      <button id="prevBtn">‹ Dia anterior</button>
+      <button class="home-link" id="toHome">Início</button>
+      <button id="nextBtn">Próximo dia ›</button>
+    </div>
+  </section>
+
+  <!-- FINISH -->
+  <section class="view" id="view-finish">
+    <div class="finish">
+      <div class="orn">— ❖ —</div>
+      <div class="ribbon">21 de 21 dias concluídos</div>
+      <h2>Vocês concluíram a jornada</h2>
+      <div class="blessing">"Que a aliança que vocês decidiram fortalecer permaneça viva — sustentada na Sua presença."</div>
+
+      <div class="closing">
+        <p>Não é o fim. É o começo de uma forma nova de caminhar.</p>
+        <p>Vocês olharam para conexão, comunicação, cura, ajustes e propósito. O que foi semeado nesses 21 dias só dá fruto se continuar sendo regado — não na intensidade desses dias, mas na constância das pequenas escolhas.</p>
+        <p>Mantenham um dia da semana — só um — para retomar essa conversa. Releiam o que vocês escreveram. Voltem aos dias que mais marcaram. A aliança permanece viva quando vocês escolhem mantê-la viva.</p>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="viewNotesBtn">Ver nossas anotações</button>
+        <button class="secondary" id="restartBtn">Recomeçar a jornada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES REVIEW -->
+  <section class="view" id="view-notes">
+    <div class="finish">
+      <div class="ribbon">Nossas anotações</div>
+      <h2>O que vivemos</h2>
+    </div>
+    <div class="notes-list" id="notesList"></div>
+    <div class="daynav">
+      <button class="home-link" id="notesBack">‹ Voltar</button>
+      <button class="home-link" id="notesPrint">Imprimir</button>
+    </div>
+  </section>
+
+  <footer class="foot">Aliança Viva · Conexão · Cura · Propósito</footer>
+</div>
+
+<div class="toast" id="toast">Vocês concluíram os 21 dias 🌿  •  Toque para ver</div>
+
+<script>
+const DATA = {"intro":["Todo relacionamento começa com intenção, mas é ao longo do caminho que ele é formado.","A rotina, as responsabilidades, as diferenças e até as experiências individuais vão moldando a forma como o casal se relaciona. Sem perceber, aquilo que começou com conexão pode, aos poucos, perder espaço para o automático, para os ruídos e para o distanciamento.","Este devocional nasce como um convite: parar, realinhar e fortalecer.","“Aliança Viva” não é apenas uma leitura diária, mas uma jornada de 21 dias para casais que decidiram caminhar com Deus em unidade. Ao longo desses dias, vocês serão conduzidos a refletir, conversar, ajustar e crescer — não apenas espiritualmente, mas também emocionalmente.","Aqui, a espiritualidade não está desconectada da realidade. Ela é aplicada nas áreas práticas do relacionamento: comunicação, emoções, expectativas, decisões e propósito.","Cada dia foi pensado para ser simples, mas intencional. Não se trata de fazer muito, mas de fazer com presença. Pequenos momentos, quando vividos com consciência, têm o poder de gerar grandes transformações.","Não é necessário perfeição para percorrer essa jornada. O que se precisa é disposição. Disposição para ouvir, para ajustar, para perdoar, para recomeçar — e, principalmente, para caminhar juntos.","Que, ao longo desses 21 dias, vocês possam não apenas fortalecer o relacionamento, mas também construir uma base mais sólida, leve e alinhada com o propósito de Deus.","Comecem no ritmo de vocês, mas com o coração aberto. A jornada começa agora."],"blocos":[{"numeral":"I","label":"BLOCO 1","subtitle":"Conexão com Deus e entre si","summary":"Fundamento espiritual e reconexão do casal — Dias 1 a 7"},{"numeral":"II","label":"BLOCO 2","subtitle":"Cura e ajustes internos","summary":"Tratamento de feridas, padrões e desalinhamentos — Dias 8 a 14"},{"numeral":"III","label":"BLOCO 3","subtitle":"Fortalecimento e propósito","summary":"Consolidação da aliança e direção de vida — Dias 15 a 21"}],"dias":[{"n":"01","bloco":1,"titleTop":"O propósito do casamento","titleBottom":"diante de Deus","verse":"“Por isso deixará o homem pai e mãe, e se unirá à sua mulher, e serão ambos uma só carne.”","verseRef":"GÊNESIS 2:24","dropLetter":"O","reflexao":[{"dropcap":true,"text":"casamento não nasce apenas de um sentimento — ele nasce de um propósito. Antes de qualquer emoção, antes das expectativas e até mesmo antes das histórias individuais, Deus já havia estabelecido um princípio: a união."},"Ser “uma só carne” vai além do físico. É uma construção diária de unidade emocional, espiritual e também nas decisões. No entanto, essa unidade não acontece de forma automática. Ela é construída com intenção.","Muitos conflitos no relacionamento surgem quando o casal passa a viver reagindo às circunstâncias, em vez de se posicionar a partir de um propósito. Quando o propósito se perde, pequenas situações ganham um peso desproporcional. Mas quando o propósito está claro, o casal encontra direção mesmo em meio às dificuldades.","Hoje é um convite: alinhar o coração e lembrar que o casamento de vocês não é um acaso. Existe uma intenção divina sustentando essa aliança. E toda vez que vocês retornam a esse entendimento, a relação ganha força, direção e sentido."],"aplicacaoIntro":"Separem alguns minutos e conversem com sinceridade:","aplicacao":["O que significa, na prática, sermos “um” hoje?","Em quais áreas temos vivido mais como indivíduos do que como unidade?","O que podemos ajustar, a partir de hoje, para caminhar com mais alinhamento?"],"aplicacaoOutro":"Se possível, anotem um compromisso simples que vocês desejam começar a praticar juntos.","oracao":["“Senhor, hoje nós reconhecemos que o nosso casamento não é apenas uma construção humana, mas uma aliança que está diante de Ti.","Alinha o nosso coração ao Teu propósito. Ajuda-nos a viver em unidade, não apenas nas palavras, mas nas atitudes do dia a dia. Revela os ajustes que precisamos fazer e nos dá disposição para caminhar juntos, com maturidade e amor.","Que a nossa aliança seja fortalecida na Tua presença. Em nome de Jesus, amém.”"]},{"n":"02","bloco":1,"titleTop":"Colocando Deus","titleBottom":"no centro da relação","verse":"“Se o Senhor não edificar a casa, em vão trabalham os que a edificam.”","verseRef":"SALMOS 127:1","dropLetter":"T","reflexao":[{"dropcap":true,"text":"odo relacionamento se constrói sobre um centro. A questão não é se existe um centro, mas o que está ocupando esse lugar."},"Quando Deus não está no centro, outras coisas assumem essa posição: emoções instáveis, expectativas não alinhadas, necessidade de controle, carências ou até mesmo o desejo de que o outro supra aquilo que só Deus pode preencher. E isso gera desgaste.","Colocar Deus no centro não é apenas uma ideia espiritual bonita — é uma decisão prática. Significa que o casal escolhe se orientar por princípios, e não apenas por sentimentos. Significa também reconhecer que há limites humanos, e que a sustentação da relação não pode depender apenas da força de vontade.","Do ponto de vista emocional, isso traz equilíbrio. Quando Deus ocupa o centro, a pressão sobre o outro diminui. Ninguém precisa ser “tudo” para o outro. Cada um passa a assumir sua responsabilidade interna, enquanto Deus sustenta aquilo que está além do controle humano.","Hoje, o convite é simples, mas profundo: reposicionar o centro. Porque quando Deus edifica, há direção. E quando há direção, há segurança para caminhar juntos."],"aplicacaoIntro":"Conversem com sinceridade:","aplicacao":["O que, na prática, tem ocupado o centro do nosso relacionamento hoje?","Em quais momentos temos reagido mais pelas emoções do que pelos princípios?","Que atitude simples podemos começar a praticar para colocar Deus no centro (ex: orar juntos, ler um versículo por dia, alinhar decisões)?"],"aplicacaoOutro":"Escolham uma prática simples e possível para iniciar ainda hoje.","oracao":["“Senhor, nós reconhecemos que muitas vezes tentamos conduzir nossa relação com nossas próprias forças.","Hoje, decidimos Te colocar no centro. Ajusta nossas intenções, nossas emoções e nossas decisões. Retira de nós o peso de tentar controlar tudo e nos ensina a confiar na Tua direção.","Que a nossa casa seja edificada por Ti. E que tudo aquilo que construirmos juntos tenha fundamento em Tua presença. Em nome de Jesus, amém.”"]},{"n":"03","bloco":1,"titleTop":"A importância de caminhar","titleBottom":"juntos espiritualmente","verse":"“Porventura andarão dois juntos, se não estiverem de acordo?”","verseRef":"AMÓS 3:3","dropLetter":"T","reflexao":[{"dropcap":true,"text":"odo casal caminha. A questão é: estão caminhando na mesma direção?"},"O alinhamento espiritual não significa pensar igual em tudo, mas compartilhar um mesmo fundamento. Quando o casal não constrói essa base, pequenas diferenças ganham força e o caminho se torna mais difícil do que precisa ser.","Caminhar juntos espiritualmente é decidir, de forma consciente, que Deus será referência para ambos — não apenas individualmente, mas como unidade. Isso cria um ponto de encontro. Mesmo quando surgem divergências, existe um lugar seguro para retornar: os princípios.","Do ponto de vista emocional, isso reduz ruídos. Muitos conflitos não nascem de grandes problemas, mas de desalinhamentos acumulados. Quando o casal não para para se ajustar, cada um segue sua própria direção, mesmo estando juntos fisicamente.","Construir uma caminhada espiritual a dois exige intenção. Não acontece por acaso. É fruto de pequenas decisões consistentes: parar, ouvir, refletir e buscar juntos.","Hoje, o convite é simples: diminuir a distância interna e escolher caminhar lado a lado — com propósito, consciência e direção."],"aplicacaoIntro":"Reservem alguns minutos e conversem:","aplicacao":["Temos caminhado na mesma direção ou apenas convivido?","Em quais áreas sentimos desalinhamento hoje?","Como podemos, de forma prática, fortalecer nossa caminhada espiritual juntos?"],"aplicacaoOutro":"Escolham um momento fixo na semana (mesmo que breve) para se conectarem espiritualmente.","oracao":["“Senhor, nós reconhecemos que queremos caminhar juntos, mas sabemos que isso exige alinhamento.","Ajusta nossos passos. Alinha nossos pensamentos, nossas decisões e nosso coração. Ensina-nos a construir uma caminhada onde o Senhor seja o nosso ponto de encontro.","Que não caminhemos apenas lado a lado, mas em unidade. Conduz o nosso relacionamento segundo a Tua vontade. Em nome de Jesus, amém.”"]},{"n":"04","bloco":1,"titleTop":"O poder","titleBottom":"da concordância","verse":"“Também vos digo que, se dois de vós concordarem na terra acerca de qualquer coisa que pedirem, isso lhes será feito por meu Pai, que está nos céus.”","verseRef":"MATEUS 18:19","dropLetter":"A","reflexao":[{"dropcap":true,"text":" concordância é mais do que “não brigar”. Ela é um alinhamento intencional de direção, valores e posicionamento."},"Um casal pode viver sem grandes conflitos aparentes e, ainda assim, não estar em concordância. O silêncio, muitas vezes, não revela unidade — revela distanciamento. Concordar não significa anular opiniões, mas construir um lugar onde ambos se encontram, mesmo diante das diferenças.","Espiritualmente, a concordância ativa princípios. Existe força quando dois se unem com o mesmo propósito. Mas essa unidade não nasce no momento da oração — ela é construída no dia a dia, nas escolhas pequenas, nos ajustes silenciosos, na disposição de ceder quando necessário e de se posicionar com maturidade quando preciso.","No campo emocional, a falta de concordância gera desgaste interno. Um quer avançar, o outro hesita. Um decide, o outro resiste. Isso cria tensão, muitas vezes não verbalizada, mas sentida.","Concordância exige diálogo, escuta e, principalmente, intenção de permanecer no mesmo caminho. O ponto não é quem está certo, mas preservar a unidade.","Hoje, o convite é sair do lugar de resistência e construir alinhamento. Porque quando há concordância, há força. E quando há força, o casal avança com mais leveza e direção."],"aplicacaoIntro":"Conversem com profundidade:","aplicacao":["Em quais áreas temos vivido em desacordo, mesmo que silenciosamente?","Temos evitado conversas importantes para “manter a paz”?","O que precisamos alinhar hoje para fortalecer nossa unidade?"],"aplicacaoOutro":"Escolham um ponto específico (financeiro, rotina, decisões, espiritual) e busquem um acordo prático e realista.","oracao":["“Senhor, nós reconhecemos que a verdadeira unidade não acontece sem intenção.","Ajuda-nos a construir concordância em nosso relacionamento. Tira de nós toda resistência, orgulho ou dificuldade de ceder quando necessário. Ensina-nos a dialogar com maturidade e a buscar sempre a unidade acima das diferenças.","Que nossas decisões sejam alinhadas e que o Senhor seja o centro de tudo o que concordarmos. Fortalece a nossa união. Em nome de Jesus, amém.”"]},{"n":"05","bloco":1,"titleTop":"Tempo de qualidade","titleBottom":"na presença","verse":"“Chegai-vos a Deus, e ele se chegará a vós.”","verseRef":"TIAGO 4:8","dropLetter":"R","reflexao":[{"dropcap":true,"text":"elacionamentos não se sustentam apenas com intenção — eles precisam de presença."},"No dia a dia, é comum o casal compartilhar o mesmo espaço, mas não, de fato, se encontrar. A rotina, as demandas, o cansaço e as distrações vão ocupando o tempo, e aquilo que deveria ser nutrido começa a enfraquecer silenciosamente.","O mesmo acontece na vida espiritual. Muitas vezes há fé, há crença, mas falta o momento de parar. Falta o encontro.","Tempo de qualidade na presença não é sobre quantidade de horas, mas sobre intencionalidade. É o momento em que o casal decide desacelerar, sair do automático e se posicionar — diante de Deus e um do outro.","Do ponto de vista emocional, esse tipo de pausa regula o relacionamento. Diminui tensões acumuladas, reorganiza pensamentos e cria espaço para escuta verdadeira. É nesse ambiente que o coração se abre, que a conexão se fortalece e que a unidade se aprofunda.","Espiritualmente, é nesse lugar que Deus encontra espaço para conduzir, ajustar e fortalecer a aliança.","Hoje, o convite não é complexo: parar. Estar presente. E permitir que esse encontro gere vida dentro da relação."],"aplicacaoIntro":"Pratiquem hoje um momento simples, mas intencional:","aplicacao":["Separem de 10 a 15 minutos sem distrações (sem celular, televisão ou interrupções).","Leiam juntos o versículo do dia.","Compartilhem, cada um, como se sente no relacionamento neste momento.","Ouçam sem interromper, sem corrigir, apenas acolhendo."],"aplicacaoOutro":"Se possível, finalizem com um gesto de conexão (segurar as mãos, olhar nos olhos, um abraço consciente).","oracao":["“Senhor, hoje nós escolhemos parar.","Em meio à rotina e às distrações, queremos nos aproximar de Ti e também um do outro. Ensina-nos a valorizar esses momentos de presença. Aquieta o nosso coração e tira de nós tudo aquilo que nos impede de estar verdadeiramente conectados.","Que a nossa relação seja nutrida na Tua presença. E que, ao nos aproximarmos de Ti, possamos também nos aproximar mais um do outro. Em nome de Jesus, amém.”"]},{"n":"06","bloco":1,"titleTop":"Aprendendo a ouvir","titleBottom":"com o coração","verse":"“Todo homem seja pronto para ouvir, tardio para falar, tardio para se irar.”","verseRef":"TIAGO 1:19","dropLetter":"O","reflexao":[{"dropcap":true,"text":"uvir parece algo simples, mas, na prática, é uma das maiores dificuldades dentro de um relacionamento."},"Muitas vezes, enquanto o outro fala, a mente já está preparando uma resposta, uma defesa ou uma justificativa. Não há escuta — há reação. E quando isso se repete, o relacionamento começa a acumular ruídos, interpretações equivocadas e distanciamento emocional.","Ouvir com o coração é diferente. É silenciar por dentro. É dar espaço real para o outro existir na fala, sem interrupção, sem julgamento imediato, sem necessidade de corrigir.","Espiritualmente, esse princípio também é fundamental. Um coração que não aprende a ouvir dificilmente discerne direção. E isso se reflete diretamente na relação: falta clareza, sobra ruído.","No campo emocional, a escuta verdadeira valida, acolhe e reduz tensões. Muitas vezes, o que o outro precisa não é de uma solução imediata, mas de ser compreendido.","Ouvir com o coração exige maturidade. Exige abrir mão do controle da conversa e, principalmente, do impulso de estar sempre certo.","Hoje, o convite é simples, mas profundo: ouvir para compreender, não para responder."],"aplicacaoIntro":"Pratiquem um exercício intencional:","aplicacao":["Um de vocês fala por até 3 minutos sobre algo que tem sentido (sem interrupção).","O outro apenas ouve — sem comentar, sem corrigir, sem reagir.","Depois, quem ouviu repete, com suas próprias palavras, o que entendeu.","Invertam os papéis. Pergunta-chave: “Foi isso que você quis dizer?”"],"aplicacaoOutro":"Esse exercício fortalece a escuta e reduz interpretações equivocadas.","oracao":["“Senhor, reconhecemos que muitas vezes ouvimos pouco e reagimos rápido.","Ensina-nos a ouvir com o coração. A silenciar nossas defesas, nossos impulsos e nossas pressões internas. Dá-nos sensibilidade para compreender o outro com verdade e amor.","Que nossa comunicação seja marcada por escuta, respeito e maturidade. E que, assim como queremos ser ouvidos, também saibamos ouvir. Em nome de Jesus, amém.”"]},{"n":"07","bloco":1,"titleTop":"Restaurando","titleBottom":"a conexão emocional","verse":"“Acima de tudo, porém, revistam-se do amor, que é o elo perfeito.”","verseRef":"COLOSSENSES 3:14","dropLetter":"A","reflexao":[{"dropcap":true,"text":" conexão emocional é aquilo que sustenta o relacionamento por dentro. É o vínculo invisível que mantém o casal próximo, mesmo diante das pressões externas."},"Com o tempo, essa conexão pode se enfraquecer. Não, necessariamente, por grandes conflitos, mas pelo acúmulo de pequenas desconexões: conversas que não aconteceram, sentimentos que não foram expressos, escutas que não foram completas, presenças que não foram inteiras.","O distanciamento emocional raramente acontece de forma brusca. Ele é construído aos poucos — no automático, na rotina, na falta de intencionalidade. E quando o casal percebe, já não está tão próximo quanto antes, mesmo permanecendo junto.","Mas a boa notícia é que aquilo que foi enfraquecido pode ser restaurado.","Espiritualmente, o amor é apresentado como “o elo perfeito”. Isso significa que a conexão não depende apenas de circunstâncias favoráveis, mas de uma decisão contínua de se revestir — de escolher amar, mesmo quando não é automático.","No campo emocional, restaurar a conexão exige presença, escuta, vulnerabilidade e, principalmente, disposição para recomeçar sem carregar acusações.","Vocês não precisam resolver tudo hoje. Mas podem, hoje, reabrir o caminho."],"aplicacaoIntro":"Esse é um momento de reconexão intencional. Cada um compartilhe:","aplicacao":["“O que sinto que perdemos ao longo do tempo?”","“O que ainda existe entre nós que vale a pena fortalecer?”","“O que podemos começar a fazer, de forma simples, para nos reconectar?”"],"aplicacaoOutro":"Se possível, finalizem esse momento com um gesto simbólico: um abraço mais longo, mãos dadas ou uma declaração sincera.","oracao":["“Senhor, hoje nós reconhecemos que, em alguns momentos, nos distanciamos emocionalmente.","Mas também reconhecemos que há um caminho de restauração. Reacende em nós o amor, a conexão e o desejo de estarmos próximos. Cura aquilo que foi se desgastando com o tempo. Ensina-nos a nos aproximar novamente, com leveza, maturidade e verdade.","Que o Teu amor seja o elo que nos une. E que a nossa relação seja restaurada na Tua presença. Em nome de Jesus, amém.”"]},{"n":"08","bloco":2,"titleTop":"Lidando com","titleBottom":"expectativas frustradas","verse":"“A esperança adiada faz adoecer o coração, mas o desejo cumprido é árvore de vida.”","verseRef":"PROVÉRBIOS 13:12","dropLetter":"T","reflexao":[{"dropcap":true,"text":"oda relação é atravessada por expectativas — algumas conscientes, outras nem tanto."},"Entramos no casamento com ideias, desejos e até projeções: sobre como o outro deveria agir, como a relação deveria funcionar, como seríamos tratados, compreendidos e valorizados. O problema não está em ter expectativas, mas em não percebê-las com clareza.","Quando expectativas não são alinhadas, elas se tornam cobranças silenciosas. E quando não são atendidas, geram frustração. Com o tempo, essa frustração pode se transformar em decepção, distanciamento emocional e até endurecimento do coração.","Espiritualmente, é importante compreender que nenhuma pessoa foi criada para suprir completamente o outro. Quando colocamos essa responsabilidade no cônjuge, criamos um peso que ele não foi chamado a carregar.","Do ponto de vista emocional, lidar com expectativas exige maturidade: reconhecer o que é real, comunicar o que é necessário e ajustar aquilo que foi idealizado de forma irreal.","Nem tudo que você esperava vai acontecer da forma que imaginou. Mas isso não significa que a relação não pode ser saudável, leve e significativa. Muitas vezes, o crescimento do casal começa exatamente no ajuste dessas expectativas.","Hoje, o convite é olhar com honestidade para dentro — não para acusar, mas para compreender."],"aplicacaoIntro":"Conversem com abertura e responsabilidade:","aplicacao":["Quais expectativas eu trouxe para essa relação que talvez nunca foram verbalizadas?","O que tenho cobrado, mesmo que de forma silenciosa?","Existe algo que preciso ajustar dentro de mim antes de exigir do outro?"],"aplicacaoOutro":"Escolham uma expectativa que precisa ser realinhada e conversem sobre ela com clareza e respeito.","oracao":["“Senhor, hoje nós reconhecemos que carregamos expectativas — algumas justas, outras desalinhadas.","Ajuda-nos a enxergar com clareza aquilo que temos projetado um no outro. Tira de nós toda cobrança excessiva e todo peso que não vem de Ti. Dá-nos sabedoria para alinhar nossas expectativas à realidade e ao Teu propósito.","Ensina-nos a construir uma relação baseada na verdade, no diálogo e na graça. Em nome de Jesus, amém.”"]},{"n":"09","bloco":2,"titleTop":"Perdão:","titleBottom":"uma decisão que liberta","verse":"“Suportem-se uns aos outros e perdoem as queixas que tiverem uns contra os outros. Perdoem como o Senhor lhes perdoou.”","verseRef":"COLOSSENSES 3:13","dropLetter":"D","reflexao":[{"dropcap":true,"text":"entro de um relacionamento, não é questão de se haverá falhas, mas de como elas serão tratadas."},"O perdão, muitas vezes, é confundido com sentimento. Espera-se “sentir vontade” de perdoar para então liberar. Mas, na prática, o perdão é uma decisão — e, muitas vezes, uma decisão que antecede o sentimento.","Quando o perdão não acontece, algo fica retido. Pequenas mágoas vão se acumulando, criando barreiras invisíveis. A comunicação muda, a escuta se fecha, a conexão enfraquece. E, com o tempo, o relacionamento passa a carregar pesos que não deveriam mais estar ali.","Espiritualmente, o perdão não é apenas um conselho — é um princípio. Assim como fomos alcançados por graça, somos chamados a liberar graça. Não porque o outro merece, mas porque manter a retenção aprisiona mais quem guarda do que quem errou.","Do ponto de vista emocional, perdoar não significa concordar com o erro, nem ignorar o que aconteceu. Significa escolher não manter aquela dor ativa dentro de si. É interromper o ciclo interno que alimenta ressentimento, tensão e distância.","Perdoar é abrir espaço para a restauração. Não apaga o passado, mas muda a forma como ele continua influenciando o presente.","Hoje, o convite é claro: liberar o que está preso — com consciência, decisão e responsabilidade."],"aplicacaoIntro":"Reservem um momento de sinceridade:","aplicacao":["Existe algo que ainda não foi verdadeiramente perdoado?","Tenho guardado mágoas que ainda influenciam a forma como me relaciono?","Estou esperando o outro mudar para então liberar o perdão?"],"aplicacaoOutro":"Se houver algo identificado, expressem com respeito e clareza. E, se possível, verbalizem: “Eu decido te perdoar por isso.”","oracao":["“Senhor, hoje nós reconhecemos que existem falhas e dores dentro da nossa história.","Mas também reconhecemos que o perdão é um caminho de liberdade. Ajuda-nos a liberar aquilo que ainda está retido. Tira de nós todo peso, toda mágoa e todo ressentimento. Dá-nos força para decidir perdoar, mesmo quando não é fácil.","Que o Teu exemplo nos conduza. E que a nossa relação seja marcada pela graça, pela restauração e pela liberdade. Em nome de Jesus, amém.”"]},{"n":"10","bloco":2,"titleTop":"Rompendo ciclos","titleBottom":"negativos no relacionamento","verse":"“Não vos conformeis com este século, mas transformai-vos pela renovação da vossa mente...”","verseRef":"ROMANOS 12:2","dropLetter":"A","reflexao":[{"dropcap":true,"text":"lguns padrões dentro do relacionamento parecem se repetir: a mesma discussão, a mesma reação, o mesmo desgaste."},"Muitas vezes, o casal não percebe, mas entra em ciclos. Um fala de determinada forma, o outro reage; essa reação gera uma nova resposta, e, quando percebem, estão novamente no mesmo lugar — com as mesmas emoções e os mesmos resultados.","Esses ciclos não surgem do nada. Eles são construídos por hábitos emocionais, formas de pensar e até aprendizados antigos que cada um carrega. Sem perceber, o casal passa a reagir automaticamente, em vez de responder com consciência.","Espiritualmente, a Palavra aponta um caminho claro: renovação da mente. Isso significa sair do automático e permitir que novos padrões sejam formados — mais saudáveis, mais alinhados e mais conscientes.","No campo emocional, romper ciclos exige identificação e decisão. É perceber o padrão, interromper a reação automática e escolher uma nova postura, mesmo que isso exija esforço no início.","Não é o outro que precisa mudar primeiro — é o padrão que precisa ser quebrado. E isso começa quando pelo menos um decide não reagir como sempre reagiu.","Hoje, o convite é observar com clareza: o que tem se repetido que precisa ser interrompido?"],"aplicacaoIntro":"Façam um exercício de identificação:","aplicacao":["Qual é o ciclo que mais se repete em nosso relacionamento?","Como esse ciclo normalmente começa?","O que cada um faz que mantém esse padrão ativo?","O que posso fazer diferente na próxima vez que isso acontecer?"],"aplicacaoOutro":"Definam uma nova resposta prática e consciente.","oracao":["“Senhor, hoje nós reconhecemos que existem padrões que têm se repetido em nosso relacionamento. Mas também reconhecemos que podemos viver algo novo.","Renova a nossa mente. Ajuda-nos a identificar aquilo que precisa ser interrompido. Dá-nos domínio próprio para não reagir no automático, mas agir com consciência e direção.","Que novos padrões sejam construídos entre nós — mais saudáveis, mais leves e alinhados à Tua vontade. Em nome de Jesus, amém.”"]},{"n":"11","bloco":2,"titleTop":"Comunicação","titleBottom":"que edifica","verse":"“Não saia da vossa boca nenhuma palavra torpe, mas só a que for boa para promover a edificação...”","verseRef":"EFÉSIOS 4:29","dropLetter":"A","reflexao":[{"dropcap":true,"text":" forma como o casal se comunica define a qualidade do relacionamento."},"Não é apenas sobre o que se fala, mas como se fala. Palavras têm peso. Elas podem aproximar ou afastar, construir ou desgastar, trazer clareza ou gerar ainda mais ruído.","Muitos conflitos não começam pelo conteúdo, mas pela forma. Um tom inadequado, uma palavra mal colocada ou uma resposta impulsiva podem transformar uma conversa simples em um momento de tensão.","Espiritualmente, a orientação é clara: comunicar para edificar. Isso não significa evitar conversas difíceis, mas conduzi-las com responsabilidade, respeito e intenção de construir, não de ferir.","Do ponto de vista emocional, a comunicação saudável exige consciência. Antes de falar, é necessário perceber o próprio estado interno. Muitas vezes, o problema não está no que precisa ser dito, mas em como a emoção está conduzindo a fala.","Comunicar bem não é falar mais — é falar com direção. Também envolve saber o momento certo. Nem toda conversa precisa acontecer no auge da emoção. Saber pausar também faz parte de uma comunicação madura.","Hoje, o convite é ajustar a forma. Porque quando a comunicação é alinhada, o relacionamento ganha leveza, segurança e mais espaço para crescimento."],"aplicacaoIntro":"Pratiquem um ajuste intencional. Antes de falar algo importante, passem por esse filtro:","aplicacao":["Isso é verdadeiro?","É necessário?","Vai edificar?"],"aplicacaoOutro":"Se possível, escolham hoje ter uma conversa importante aplicando esse princípio.","oracao":["“Senhor, hoje nós reconhecemos o poder das palavras dentro do nosso relacionamento.","Ensina-nos a falar com sabedoria. Guarda a nossa boca de palavras que ferem e direciona-nos a uma comunicação que edifica. Dá-nos domínio sobre nossas emoções para que elas não conduzam nossas falas de forma impulsiva.","Que nossas palavras tragam vida, clareza e construção. E que a nossa comunicação seja um instrumento de fortalecimento da nossa aliança. Em nome de Jesus, amém.”"]},{"n":"12","bloco":2,"titleTop":"Controle emocional","titleBottom":"e maturidade espiritual","verse":"“Melhor é o longânimo do que o valente, e o que domina o seu espírito do que o que toma uma cidade.”","verseRef":"PROVÉRBIOS 16:32","dropLetter":"D","reflexao":[{"dropcap":true,"text":"entro de um relacionamento, não são apenas as situações que geram conflitos — são as reações."},"O que sentimos é real, mas nem tudo que sentimos precisa conduzir nossas atitudes. Quando não há controle emocional, pequenas situações ganham proporções maiores, e respostas impulsivas acabam gerando desgastes desnecessários.","Controle emocional não é reprimir sentimentos. É reconhecer o que está acontecendo internamente e, ainda assim, escolher como agir.","Espiritualmente, isso se conecta com maturidade. Uma vida espiritual saudável não elimina emoções, mas traz direção sobre elas. É aprender a não reagir no impulso, mas responder com consciência, alinhado a princípios.","No campo emocional, maturidade é assumir responsabilidade pelo próprio estado interno. Em vez de transferir tudo para o outro, cada um começa a perceber: “o que está acontecendo dentro de mim neste momento?”","Isso muda completamente a dinâmica do relacionamento. Sai-se do lugar de acusação e entra-se no lugar de consciência.","Controle emocional não é perfeição. É processo. É perceber mais rápido, ajustar mais cedo e evitar que pequenas situações se tornem grandes rupturas.","Hoje, o convite é simples: antes de reagir, reconhecer."],"aplicacaoIntro":"Façam um exercício de auto-observação:","aplicacao":["Em quais situações tenho reagido de forma impulsiva?","O que normalmente ativa essas reações em mim?","Tenho responsabilizado o outro por emoções que preciso aprender a administrar?"],"aplicacaoOutro":"Quando perceber uma emoção intensa, pause por alguns segundos antes de responder. Respire, identifique o que está sentindo e só então se posicione.","oracao":["“Senhor, hoje nós reconhecemos que muitas vezes reagimos sem pensar. Mas queremos aprender a agir com consciência.","Dá-nos domínio sobre nossas emoções. Ensina-nos a pausar antes de responder e a perceber o que está acontecendo dentro de nós. Forma em nós maturidade para conduzir nossas atitudes com sabedoria.","Que nossas reações não sejam impulsivas, mas direcionadas por Ti. E que o nosso relacionamento seja marcado por equilíbrio, respeito e crescimento. Em nome de Jesus, amém.”"]},{"n":"13","bloco":2,"titleTop":"Curando feridas do passado","titleBottom":"que afetam o presente","verse":"“Esquecendo-me das coisas que para trás ficam e avançando para as que diante de mim estão...”","verseRef":"FILIPENSES 3:13","dropLetter":"N","reflexao":[{"dropcap":true,"text":"enhum relacionamento começa do zero. Cada pessoa traz consigo uma história — vivências, aprendizados, experiências e, muitas vezes, feridas."},"Essas marcas nem sempre são visíveis, mas influenciam diretamente a forma de pensar, sentir e reagir dentro do relacionamento. Situações do presente, às vezes, ativam dores antigas que ainda não foram tratadas.","Isso pode gerar reações desproporcionais: uma fala simples é interpretada como rejeição, um silêncio é sentido como abandono, uma discordância parece ameaça. Não é apenas sobre o que está acontecendo agora — é sobre o que aquilo representa internamente.","Espiritualmente, existe um chamado para avançar. Mas avançar não é ignorar o passado — é não permitir que ele continue governando o presente.","No campo emocional, cura não acontece por negação, mas por reconhecimento. É olhar com honestidade para aquilo que ainda dói, compreender suas influências e decidir não permanecer preso a isso.","É importante também assumir responsabilidade: o outro não pode ser responsabilizado por feridas que não causou, ainda que, em alguns momentos, acabe ativando essas dores.","Cura é processo. E dentro do relacionamento, esse processo pode se tornar um caminho de apoio, compreensão e crescimento mútuo.","Hoje, o convite é olhar para dentro com verdade — não para reviver a dor, mas para iniciar um movimento de liberdade."],"aplicacaoIntro":"Esse é um momento de cuidado e respeito:","aplicacao":["Existe alguma dor do passado que ainda influencia minhas reações hoje?","Em quais situações percebo que reajo além do que o momento pede?","Já compartilhei isso com meu cônjuge de forma clara?"],"aplicacaoOutro":"Se houver abertura, compartilhem com o outro uma dessas experiências — sem acusação, apenas com o objetivo de ser compreendido. Quem ouve, acolhe. Quem fala, se responsabiliza.","oracao":["“Senhor, hoje nós reconhecemos que trazemos histórias e, com elas, algumas feridas. Mas também reconhecemos que existe cura na Tua presença.","Ajuda-nos a identificar aquilo que ainda nos prende ao passado. Traz luz sobre áreas que precisam ser tratadas. Dá-nos coragem para olhar com verdade e graça para nossa própria história.","Que essas dores não governem mais nossas atitudes. E que, juntos, possamos caminhar em direção à restauração e à liberdade. Em nome de Jesus, amém.”"]},{"n":"14","bloco":2,"titleTop":"Recomeços:","titleBottom":"graça para ajustar a rota","verse":"“As misericórdias do Senhor são a causa de não sermos consumidos... renovam-se a cada manhã.”","verseRef":"LAMENTAÇÕES 3:22-23","dropLetter":"T","reflexao":[{"dropcap":true,"text":"odo relacionamento, em algum momento, precisa recomeçar."},"Recomeçar não significa apagar a história, mas reposicionar o caminho. É reconhecer que algo saiu do lugar — nas atitudes, nas emoções ou na forma de conduzir a relação — e decidir ajustar.","Muitas vezes, o casal permanece preso ao que já aconteceu: erros, falhas, palavras ditas, decisões mal tomadas. E, sem perceber, começa a viver olhando para trás, como se o passado definisse o limite do que ainda pode ser construído.","Espiritualmente, existe uma verdade fundamental: a graça permite recomeços. Não porque tudo foi perfeito, mas porque há oportunidade de fazer diferente.","No campo emocional, recomeçar exige duas posturas importantes: responsabilidade e leveza. Responsabilidade para reconhecer o que precisa ser ajustado. Leveza para não carregar culpa além do necessário.","Recomeçar não é voltar ao início — é avançar com mais consciência.","É possível construir uma nova dinâmica, uma nova forma de se comunicar, de se posicionar, de caminhar juntos. Pequenos ajustes consistentes criam novos caminhos.","Hoje, o convite é claro: não ficar preso ao que não funcionou, mas assumir o compromisso de fazer diferente a partir de agora."],"aplicacaoIntro":"Momento de realinhamento:","aplicacao":["O que, em nossa relação, precisa de um recomeço?","Existe algo que ainda estamos carregando e que já poderia ter sido ajustado?","Que atitude prática podemos iniciar hoje como um novo começo?"],"aplicacaoOutro":"Escolham juntos um ponto de mudança simples e concreto. O recomeço começa na prática, não apenas na intenção.","oracao":["“Senhor, hoje nós reconhecemos que precisamos de novos começos.","Obrigado porque a Tua graça nos permite recomeçar. Ajuda-nos a não ficar presos ao passado, mas a aprender com ele. Dá-nos sabedoria para ajustar o que for necessário e coragem para fazer diferente.","Renova o nosso relacionamento. Renova nossas atitudes, nossas decisões e nossa forma de caminhar juntos. Que a cada dia possamos viver um novo tempo em Ti. Em nome de Jesus, amém.”"]},{"n":"15","bloco":3,"titleTop":"Construindo","titleBottom":"uma aliança sólida","verse":"“Portanto, o que Deus uniu não o separe o homem.”","verseRef":"MATEUS 19:6","dropLetter":"R","reflexao":[{"dropcap":true,"text":"elacionamentos não se sustentam apenas por sentimentos — eles se firmam em aliança."},"O sentimento pode oscilar, as emoções podem variar, as circunstâncias podem pressionar. Mas a aliança permanece como uma decisão consciente de continuar construindo, mesmo quando não é fácil.","Uma aliança sólida não é aquela que nunca enfrenta dificuldades, mas aquela que não se desfaz diante delas.","Espiritualmente, o casamento é mais do que um acordo entre duas pessoas — é uma união estabelecida diante de Deus. Isso traz um nível de responsabilidade, mas também de sustentação. Existe graça disponível para permanecer, ajustar e fortalecer.","No campo emocional, construir uma aliança sólida envolve compromisso contínuo. É escolher permanecer presente, ajustar rotas quando necessário, manter o diálogo e não permitir que as dificuldades se tornem motivos de afastamento.","Aliança não é rigidez. É constância com consciência. O ponto não é suportar de qualquer forma, mas sustentar com intenção.","Ao longo dessa jornada, vocês já olharam para conexão, comunicação, emoções, feridas e recomeços. Agora, o convite é consolidar: decidir continuar construindo com base em tudo isso.","Hoje, o foco está naquilo que vocês escolhem sustentar."],"aplicacaoIntro":"Momento de reafirmação:","aplicacao":["O que significa, para nós, viver uma aliança sólida?","Em quais momentos temos nos guiado mais pelo sentimento do que pelo compromisso?","Que atitude prática fortalece hoje a nossa decisão de permanecer e construir?"],"aplicacaoOutro":"Se possível, verbalizem um ao outro: “Eu escolho continuar construindo essa aliança com você.”","oracao":["“Senhor, hoje nós reafirmamos a nossa aliança diante de Ti.","Reconhecemos que não se trata apenas de sentimentos, mas de uma decisão de construir juntos. Fortalece o nosso compromisso. Dá-nos constância para permanecer, sabedoria para ajustar e maturidade para crescer.","Que a nossa união seja firmada em Ti. E que nada venha enfraquecer aquilo que o Senhor estabeleceu. Sustenta a nossa aliança. Em nome de Jesus, amém.”"]},{"n":"16","bloco":3,"titleTop":"Intimidade","titleBottom":"emocional e espiritual","verse":"“Eu sou do meu amado, e o meu amado é meu.”","verseRef":"CÂNTICOS 6:3","dropLetter":"A","reflexao":[{"dropcap":true,"text":" intimidade é construída, não acontece automaticamente."},"Ela não se limita à proximidade física, mas envolve um nível de abertura, confiança e segurança onde ambos podem ser quem são, sem máscaras. É o lugar onde o casal se conhece além da superfície — pensamentos, emoções, fragilidades e valores.","Com o tempo, essa intimidade pode ser afetada. A rotina, os conflitos não resolvidos e a falta de espaços de conexão vão criando uma distância silenciosa. O casal continua junto, mas já não compartilha com a mesma profundidade.","Espiritualmente, a intimidade também envolve caminhar juntos na presença de Deus. Quando o casal compartilha momentos espirituais, cria-se uma conexão que vai além do emocional — há alinhamento de propósito, de direção e de sentido.","No campo emocional, a intimidade cresce onde há segurança. E segurança nasce quando existe escuta, respeito e ausência de julgamento. Ninguém se abre onde se sente atacado ou invalidado.","Intimidade exige vulnerabilidade. E vulnerabilidade exige coragem.","Não é sobre expor tudo de uma vez, mas sobre criar, pouco a pouco, um ambiente onde ambos possam se abrir com liberdade.","Hoje, o convite é simples: aprofundar. Sair da superfície e permitir que o outro acesse, com respeito, quem você realmente é."],"aplicacaoIntro":"Criem um momento de conexão mais profunda. Cada um compartilhe:","aplicacao":["Algo que tem sentido recentemente, mas ainda não expressou.","Uma preocupação ou insegurança atual.","Algo que admira no outro, mas não fala com frequência."],"aplicacaoOutro":"Quem ouve, acolhe — sem corrigir, sem minimizar, sem interromper. Se possível, finalizem com um momento breve de oração juntos.","oracao":["“Senhor, hoje nós desejamos crescer em intimidade.","Ajuda-nos a construir um ambiente de segurança, onde possamos nos abrir com verdade. Tira de nós todo medo de sermos mal compreendidos ou julgados. Ensina-nos a acolher um ao outro com respeito e amor.","Que a nossa conexão seja fortalecida — emocionalmente e espiritualmente. E que a nossa relação seja um lugar de confiança, leveza e profundidade. Em nome de Jesus, amém.”"]},{"n":"17","bloco":3,"titleTop":"Unidade","titleBottom":"nas decisões","verse":"“Confia no Senhor de todo o teu coração... reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.”","verseRef":"PROVÉRBIOS 3:5-6","dropLetter":"T","reflexao":[{"dropcap":true,"text":"oda decisão dentro do relacionamento revela o nível de unidade do casal."},"Decidir juntos não é apenas sobre chegar a um acordo, mas sobre construir um caminho onde ambos participam, se responsabilizam e caminham na mesma direção.","Quando não há unidade nas decisões, surgem desalinhamentos: um avança, o outro recua; um decide, o outro apenas acompanha; ou, em alguns casos, cada um segue por conta própria. Isso gera desgaste, insegurança e, com o tempo, enfraquece a aliança.","Espiritualmente, existe um convite claro: reconhecer Deus em todos os caminhos. Isso significa incluir Deus não apenas nos momentos difíceis, mas também nas escolhas do dia a dia — desde as mais simples até as mais importantes.","No campo emocional, decidir juntos exige maturidade. Nem sempre haverá concordância imediata, e isso faz parte. O ponto não é evitar diferenças, mas saber construir um alinhamento que respeite ambos.","Unidade nas decisões é construção, não imposição nem anulação.","Isso envolve escuta, diálogo, paciência e, muitas vezes, abrir mão de ter razão para preservar a direção conjunta.","Hoje, o convite é fortalecer esse lugar: não apenas caminhar juntos, mas decidir juntos."],"aplicacaoIntro":"Momento de alinhamento prático:","aplicacao":["Como temos tomado decisões: juntos ou de forma isolada?","Existe alguma área (financeira, rotina, espiritual, familiar) onde estamos desalinhados?","Temos buscado a direção de Deus antes de decidir?"],"aplicacaoOutro":"Escolham uma decisão atual (mesmo que simples), ouçam o ponto de vista um do outro, busquem um consenso possível e orem juntos antes de definir.","oracao":["“Senhor, hoje nós reconhecemos a importância de decidir juntos.","Ajuda-nos a construir unidade em nossas escolhas. Tira de nós todo individualismo, pressa ou resistência em ouvir o outro. Dá-nos sabedoria para alinhar nossos caminhos e buscar a Tua direção em tudo.","Que nossas decisões sejam conduzidas por Ti. E que, em cada escolha, possamos caminhar com paz, segurança e unidade. Em nome de Jesus, amém.”"]},{"n":"18","bloco":3,"titleTop":"Protegendo","titleBottom":"o relacionamento","verse":"“Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as fontes da vida.”","verseRef":"PROVÉRBIOS 4:23","dropLetter":"T","reflexao":[{"dropcap":true,"text":"udo aquilo que tem valor precisa ser protegido — e o relacionamento não é diferente."},"Proteger não é viver em alerta constante, mas desenvolver consciência sobre o que fortalece e o que enfraquece a aliança. Muitas vezes, o desgaste não vem de grandes situações, mas de pequenas permissões repetidas ao longo do tempo.","Falta de limites, excesso de exposição, comparações, distrações constantes e até a negligência emocional vão, pouco a pouco, abrindo espaços que comprometem a conexão do casal.","Espiritualmente, guardar o coração é um princípio. Isso envolve vigiar pensamentos, intenções e influências que podem afetar a forma como o relacionamento é conduzido.","No campo emocional, proteção também significa cuidado ativo. É perceber quando algo começa a sair do lugar e agir antes que se torne um problema maior.","Proteger o relacionamento envolve decisões práticas: o que o casal permite, o que evita, o que prioriza. Não se trata de controle, mas de responsabilidade. O foco é preservar.","Hoje, o convite é assumir uma postura de cuidado intencional: reconhecer que a relação de vocês tem valor — e que vale a pena protegê-la."],"aplicacaoIntro":"Momento de conscientização:","aplicacao":["O que, hoje, pode estar enfraquecendo nossa conexão sem percebermos?","Existem hábitos ou situações que têm tirado nosso foco como casal?","Temos estabelecido limites saudáveis para proteger nossa relação?"],"aplicacaoOutro":"Escolham juntos uma atitude de proteção para iniciar hoje. Pode ser: reduzir distrações, priorizar tempo juntos, alinhar limites ou reorganizar prioridades.","oracao":["“Senhor, hoje nós reconhecemos o valor do nosso relacionamento.","Ajuda-nos a cuidar daquilo que o Senhor nos confiou. Dá-nos discernimento para identificar o que precisa ser ajustado e sabedoria para estabelecer limites saudáveis. Guarda o nosso coração e protege a nossa união de tudo aquilo que possa nos afastar.","Que a nossa relação seja preservada com responsabilidade, amor e consciência. Em nome de Jesus, amém.”"]},{"n":"19","bloco":3,"titleTop":"Desenvolvendo","titleBottom":"uma cultura de honra","verse":"“Quanto ao amor fraternal, sede compassivos uns para com os outros; em honra, preferindo-vos uns aos outros.”","verseRef":"ROMANOS 12:10","dropLetter":"A","reflexao":[{"dropcap":true,"text":" forma como o casal se trata no dia a dia define o ambiente da relação."},"Honrar não é apenas respeitar — é reconhecer valor. É tratar o outro com consideração, cuidado e dignidade, mesmo nos momentos de discordância.","Uma cultura de honra não se constrói em grandes gestos ocasionais, mas nas pequenas atitudes repetidas: na forma de falar, no tom usado, na maneira de expor opiniões, no cuidado em não expor o outro de forma desnecessária.","Quando a honra está presente, o relacionamento se torna um ambiente seguro. Há espaço para diálogo, para crescimento e até para ajustes, sem que isso gere desvalorização.","Espiritualmente, honrar é um princípio. Preferir o outro não significa se anular, mas considerar com maturidade e amor. É sair do lugar de disputa e entrar no lugar de cooperação.","No campo emocional, a honra fortalece a identidade do outro dentro da relação. Quando alguém se sente valorizado, tende a se posicionar melhor, a se abrir mais e a contribuir com mais leveza.","Por outro lado, a falta de honra gera desgaste silencioso. Pequenas desvalorizações, ironias ou críticas constantes vão minando a conexão.","Hoje, o convite é simples e direto: construir um ambiente onde o outro se sinta visto, respeitado e valorizado."],"aplicacaoIntro":"Pratiquem intencionalmente. Cada um diga ao outro:","aplicacao":["Uma qualidade que admira no outro.","Algo pelo qual é grato.","Um reconhecimento sincero sobre quem o outro é."],"aplicacaoOutro":"Observem: nossas palavras têm valorizado ou desgastado? Tenho reconhecido qualidades no outro ou focado apenas em falhas?","oracao":["“Senhor, hoje nós escolhemos desenvolver honra em nosso relacionamento.","Ensina-nos a valorizar um ao outro de forma sincera. Guarda nossas palavras e nossas atitudes para que elas expressem respeito, cuidado e amor. Tira de nós toda forma de desvalorização, crítica destrutiva ou indiferença.","Que o nosso relacionamento seja marcado por honra. E que, ao nos tratarmos com valor, possamos fortalecer ainda mais a nossa aliança. Em nome de Jesus, amém.”"]},{"n":"20","bloco":3,"titleTop":"Chamado e propósito","titleBottom":"como casal","verse":"“Porque somos feitura dele, criados em Cristo Jesus para boas obras, as quais Deus preparou para que andássemos nelas.”","verseRef":"EFÉSIOS 2:10","dropLetter":"O","reflexao":[{"dropcap":true,"text":" casamento não é apenas sobre convivência — é também sobre propósito."},"Muitos casais constroem uma vida juntos, mas não param para refletir sobre para quê estão caminhando. Com o tempo, a relação pode se resumir à rotina, responsabilidades e demandas do dia a dia. Mas existe algo além.","Espiritualmente, cada pessoa carrega um propósito, e, dentro do casamento, isso se expande. O casal passa a compartilhar uma jornada que pode gerar impacto, edificação e direção não apenas para si, mas também para outros.","No campo emocional, viver com propósito traz sentido. Quando o casal entende que está construindo algo maior do que apenas resolver o cotidiano, a relação ganha mais motivação, mais unidade e mais clareza.","Propósito não precisa ser algo grandioso aos olhos externos. Ele pode se expressar na forma como o casal vive, se apoia, educa, serve e influencia o ambiente ao seu redor.","O importante é não viver no automático.","Hoje, o convite é levantar o olhar: perceber que a união de vocês pode carregar significado, direção e contribuição."],"aplicacaoIntro":"Momento de visão:","aplicacao":["O que temos construído juntos até aqui?","Nossa relação tem refletido algo além de nós mesmos?","De que forma podemos viver com mais propósito como casal?"],"aplicacaoOutro":"Conversem e identifiquem uma ação prática que represente o propósito de vocês (pode ser dentro da família, na igreja, na comunidade ou na forma de cuidar um do outro).","oracao":["“Senhor, hoje nós reconhecemos que o nosso relacionamento pode ir além da rotina. Queremos viver com propósito.","Revela-nos a direção que o Senhor tem para nós como casal. Alinha nossos caminhos, nossos dons e nossas decisões. Mostra-nos como podemos viver de forma significativa e intencional.","Que a nossa união tenha sentido, direção e impacto. E que possamos caminhar juntos dentro daquilo que o Senhor preparou. Em nome de Jesus, amém.”"]},{"n":"21","bloco":3,"titleTop":"Permanecer firmes:","titleBottom":"constância na caminhada","verse":"“Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor...”","verseRef":"1 CORÍNTIOS 15:58","dropLetter":"C","reflexao":[{"dropcap":true,"text":"hegar até aqui é importante. Permanecer é essencial."},"Muitos começos são cheios de intenção, mas é a constância que sustenta o que foi iniciado. No relacionamento, não é apenas sobre momentos pontuais de conexão, mas sobre a continuidade das escolhas feitas ao longo do tempo.","Ao longo desses dias, vocês olharam para propósito, comunicação, emoções, feridas, ajustes e fortalecimento. Mas tudo isso só se torna realidade quando é praticado de forma constante.","Espiritualmente, permanecer firme não significa não enfrentar desafios, mas não desistir diante deles. É manter-se alinhado, mesmo quando não é fácil, mesmo quando o ritmo diminui, mesmo quando as emoções oscilam.","No campo emocional, a constância constrói segurança. Pequenas atitudes repetidas — ouvir, respeitar, alinhar, cuidar — geram estabilidade dentro da relação.","O foco não é fazer tudo perfeitamente. É sobre não abandonar o processo.","Relacionamentos saudáveis não são os que nunca enfrentam dificuldades, mas os que continuam escolhendo construir, ajustar e permanecer.","Hoje, o convite não é começar algo novo — é continuar."],"aplicacaoIntro":"Momento de consolidação:","aplicacao":["O que, ao longo desses dias, mais impactou nossa relação?","O que não podemos deixar de continuar praticando?","Como podemos manter esses momentos de conexão após esse devocional?"],"aplicacaoOutro":"Definam um compromisso simples de continuidade (ex: um dia na semana para conexão, oração juntos, diálogo intencional).","oracao":["“Senhor, hoje nós Te agradecemos por tudo o que vivemos ao longo dessa jornada. Reconhecemos que o mais importante agora é permanecer.","Dá-nos constância para continuar praticando aquilo que aprendemos. Fortalece-nos nos dias difíceis e mantém o nosso coração alinhado ao Teu propósito. Ajuda-nos a não desistir, mas a seguir construindo com maturidade e fé.","Que a nossa relação permaneça firme, sustentada em Ti. E que cada dia seja uma continuidade daquilo que foi iniciado aqui. Em nome de Jesus, amém.”"]}]};
+const STORE_KEY = 'aliancaViva_v1';
+const TOTAL = DATA.dias.length;
+
+let state = loadState();
+let current = 0;
+let installPromptEvent = null;
+
+function loadState(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if(!s) return {done:{},notes:{},lastDay:0};
+    return Object.assign({done:{},notes:{},lastDay:0}, s);
+  }catch(e){ return {done:{},notes:{},lastDay:0}; }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function doneCount(){ return Object.values(state.done).filter(Boolean).length; }
+function isAllDone(){ return doneCount() >= TOTAL; }
+
+// --- Intro ---
+document.getElementById('introText').innerHTML =
+  DATA.intro.map(p => '<p>'+p+'</p>').join('');
+
+// --- Pills ---
+const navDays = document.getElementById('navDays');
+DATA.dias.forEach((d,i)=>{
+  const pill = document.createElement('div');
+  pill.className='pill';
+  pill.textContent=d.n;
+  pill.dataset.idx=i+1;
+  pill.addEventListener('click',()=>goTo(i+1));
+  navDays.appendChild(pill);
+});
+
+function renderDay(i){
+  const d = DATA.dias[i-1];
+  const bloco = DATA.blocos[d.bloco-1];
+  let h = '';
+  h += '<div class="day-head">';
+  h += '<div class="day-kicker">Dia · '+d.n+'  ·  '+bloco.label+'</div>';
+  h += '<div class="day-title">'+d.titleTop+'<br>'+d.titleBottom+'</div>';
+  h += '</div>';
+  h += '<div class="orn">— ❖ —</div>';
+  h += '<div class="verse"><div class="vlabel">Versículo-chave</div>';
+  h += '<div class="vtext">'+d.verse+'</div>';
+  h += '<div class="vref">'+d.verseRef+'</div></div>';
+
+  h += '<div class="sec-label">Reflexão</div><div class="sec-body">';
+  d.reflexao.forEach((p)=>{
+    if(typeof p === 'object' && p.dropcap){
+      h += '<p class="dropcap"><span class="dc">'+d.dropLetter+'</span>'+p.text+'</p>';
+    } else {
+      h += '<p>'+p+'</p>';
+    }
+  });
+  h += '</div>';
+
+  h += '<div class="sec-label">Aplicação para o casal</div>';
+  h += '<p class="apply-intro">'+d.aplicacaoIntro+'</p>';
+  h += '<ol class="apply">'+d.aplicacao.map(q=>'<li>'+q+'</li>').join('')+'</ol>';
+  h += '<p class="apply-outro">'+d.aplicacaoOutro+'</p>';
+
+  h += '<div class="sec-label">Oração guiada</div>';
+  h += '<div class="prayer">'+d.oracao.map(p=>'<p>'+p+'</p>').join('')+'</div>';
+
+  document.getElementById('dayContent').innerHTML = h;
+
+  const track = document.getElementById('trackCard');
+  track.classList.toggle('done', !!state.done[d.n]);
+  document.getElementById('noteBox').value = state.notes[d.n] || '';
+
+  document.getElementById('prevBtn').disabled = (i<=1);
+  document.getElementById('nextBtn').disabled = (i>=TOTAL);
+  document.getElementById('nextBtn').textContent = (i>=TOTAL) ? 'Último dia' : 'Próximo dia ›';
+}
+
+function refreshPills(){
+  document.querySelectorAll('.pill').forEach((p)=>{
+    const idx = parseInt(p.dataset.idx,10);
+    const n = DATA.dias[idx-1].n;
+    p.classList.toggle('done', !!state.done[n]);
+    p.classList.toggle('active', idx===current);
+  });
+}
+
+function refreshProgress(){
+  const count = doneCount();
+  document.getElementById('progressMini').textContent = count+' de '+TOTAL+' dias';
+  document.getElementById('progressBar').style.width = (count/TOTAL*100)+'%';
+}
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+}
+
+function goHome(){
+  current = 0;
+  state.lastDay = state.lastDay || 0;
+  showView('view-home');
+  refreshPills();
+  // Show continue button if there's a last day to resume
+  const cont = document.getElementById('continueBtn');
+  if(state.lastDay > 0 && state.lastDay <= TOTAL){
+    cont.style.display = 'block';
+    cont.textContent = 'Continuar — Dia ' + DATA.dias[state.lastDay-1].n;
+  } else {
+    cont.style.display = 'none';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goTo(i){
+  current = i;
+  state.lastDay = i;
+  saveState();
+  renderDay(i);
+  showView('view-day');
+  refreshPills();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goFinish(){
+  showView('view-finish');
+  refreshPills();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goNotes(){
+  const list = document.getElementById('notesList');
+  let h = '';
+  let any = false;
+  DATA.dias.forEach(d=>{
+    const note = (state.notes[d.n]||'').trim();
+    if(note){
+      any = true;
+      h += '<div class="note-item">';
+      h += '<div class="nh"><span class="nn">DIA '+d.n+'</span><span class="nt">'+d.titleTop+' '+d.titleBottom+'</span></div>';
+      h += '<div class="nb">'+note.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';
+      h += '</div>';
+    }
+  });
+  if(!any) h = '<p class="empty">Vocês ainda não escreveram anotações em nenhum dia.</p>';
+  list.innerHTML = h;
+  showView('view-notes');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// --- Events ---
+document.getElementById('startBtn').addEventListener('click',()=>goTo(1));
+document.getElementById('continueBtn').addEventListener('click',()=>{
+  if(state.lastDay > 0) goTo(state.lastDay);
+});
+document.getElementById('toHome').addEventListener('click',goHome);
+document.getElementById('brandHome').addEventListener('click',goHome);
+document.getElementById('prevBtn').addEventListener('click',()=>{ if(current>1) goTo(current-1); });
+document.getElementById('nextBtn').addEventListener('click',()=>{ if(current<TOTAL) goTo(current+1); });
+
+document.getElementById('chkToggle').addEventListener('click',(e)=>{
+  e.preventDefault();
+  const d = DATA.dias[current-1];
+  state.done[d.n] = !state.done[d.n];
+  saveState();
+  document.getElementById('trackCard').classList.toggle('done', !!state.done[d.n]);
+  refreshPills(); refreshProgress();
+  if(isAllDone()) showCompletionToast();
+});
+
+let noteTimer;
+document.getElementById('noteBox').addEventListener('input',(e)=>{
+  const d = DATA.dias[current-1];
+  state.notes[d.n] = e.target.value;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(()=>{
+    saveState();
+    const hint = document.getElementById('savedHint');
+    hint.classList.add('show');
+    setTimeout(()=>hint.classList.remove('show'),1200);
+  },500);
+});
+
+document.getElementById('viewNotesBtn').addEventListener('click',goNotes);
+document.getElementById('notesBack').addEventListener('click',()=>{
+  if(isAllDone()) goFinish(); else goHome();
+});
+document.getElementById('notesPrint').addEventListener('click',()=>window.print());
+document.getElementById('restartBtn').addEventListener('click',()=>{
+  if(confirm('Apagar todo o progresso e anotações e recomeçar?')){
+    state = {done:{},notes:{},lastDay:0};
+    saveState();
+    refreshProgress();
+    goHome();
+  }
+});
+
+// --- Completion toast ---
+function showCompletionToast(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  t.onclick = ()=>{ t.classList.remove('show'); goFinish(); };
+  setTimeout(()=>{ t.classList.remove('show'); },6000);
+}
+
+// --- PWA install ---
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault();
+  installPromptEvent = e;
+  document.getElementById('installCard').classList.add('show');
+  document.getElementById('installBtn').style.display='inline-block';
+  document.getElementById('installText').textContent='Toque em "Instalar agora" para adicionar à tela inicial e usar como app.';
+});
+document.getElementById('installBtn').addEventListener('click', async ()=>{
+  if(!installPromptEvent) return;
+  installPromptEvent.prompt();
+  await installPromptEvent.userChoice;
+  installPromptEvent = null;
+  document.getElementById('installCard').classList.remove('show');
+});
+
+// iOS install hint
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+if(isIOS && !isStandalone){
+  document.getElementById('installCard').classList.add('show');
+  document.getElementById('iosSteps').style.display='block';
+  document.getElementById('installText').textContent='Para usar como um app no iPhone:';
+}
+
+// --- SW registration ---
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+// --- Init ---
+refreshProgress();
+refreshPills();
+// If returning user with all done, hint at finish view via Continue button
+if(isAllDone()){
+  const cont = document.getElementById('continueBtn');
+  cont.style.display='block';
+  cont.textContent='Ver tela de conclusão';
+  cont.onclick = goFinish;
+} else {
+  goHome();
+}
+</script>
+</body>
+</html>
